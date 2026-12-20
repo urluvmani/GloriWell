@@ -30,7 +30,7 @@ export default function CollectionView({ collection, collections, index, product
     <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-6 pb-10">
       <Reveal className="text-center py-10 sm:py-14">
         <p className="eyebrow mb-3">Collection {String(index + 1).padStart(2, "0")}</p>
-        <h1 className="font-display text-6xl sm:text-8xl">{collection.name}</h1>
+        <h1 className="font-display text-5xl sm:text-8xl leading-[0.95] break-words">{collection.name}</h1>
         <p className="mt-3 text-ink-2">{collection.tagline}</p>
       </Reveal>
 
@@ -41,7 +41,7 @@ export default function CollectionView({ collection, collections, index, product
       </div>
 
       <div className={`grid ${sel ? "lg:grid-cols-[1fr_380px]" : ""} gap-10 items-start`}>
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center justify-between mb-6 text-sm">
             <span className="text-muted">{products.length} pieces</span>
             <select value={sort} onChange={(e) => router.push(`?sort=${e.target.value}`, { scroll: false })} className="bg-transparent border border-sand rounded-full px-3 py-1.5">

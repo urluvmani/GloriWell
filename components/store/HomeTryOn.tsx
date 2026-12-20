@@ -12,12 +12,12 @@ export default function HomeTryOn({ products, collectionNames = {} }: { products
   const [sel, setSel] = useState<Product | undefined>(products[0]);
   if (!products.length) return null;
   return (
-    <section className="bg-cream-2/60 py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <Reveal className="order-2 lg:order-1">
+    <section className="bg-cream-2/60 py-20 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <Reveal className="order-2 lg:order-1 min-w-0">
           <WornView photos={sel ? wornPhotos(sel) : []} alt={sel?.title || ""} className="max-w-md mx-auto shadow-[0_40px_80px_-40px_rgba(60,40,20,0.35)]" />
         </Reveal>
-        <div className="order-1 lg:order-2">
+        <div className="order-1 lg:order-2 min-w-0">
           <Reveal>
             <p className="eyebrow mb-3">Try before you buy</p>
             <h2 className="font-display text-4xl sm:text-6xl leading-[0.95] mb-5">See it on, <span className="italic text-lilac">instantly</span></h2>
@@ -38,7 +38,7 @@ export default function HomeTryOn({ products, collectionNames = {} }: { products
             ))}
           </div>
           {sel && (
-            <div className="mt-6 flex items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="font-semibold">{formatPKR(sel.price)}</span>
               <Link href={`/products/${sel.slug}`} className="btn btn-dark">View piece</Link>
               <Link href={`/collections/${sel.collectionSlug}`} className="text-sm underline underline-offset-4">More {collectionNames[sel.collectionSlug] || "pieces"}</Link>

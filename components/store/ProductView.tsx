@@ -54,7 +54,7 @@ export default function ProductView({ p, tryOnKind, collectionName, whatsapp, fr
   return (
     <div className="mx-auto max-w-7xl px-0 sm:px-6 pt-2 sm:pt-8 pb-28 lg:pb-10 grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-14">
       {/* media */}
-      <div className="lg:sticky lg:top-20 self-start">
+      <div className="lg:sticky lg:top-20 self-start min-w-0">
         <div className="relative aspect-[4/5] sm:rounded-[2rem] overflow-hidden bg-[radial-gradient(circle_at_50%_35%,#fbf7f1,#ece2d5_70%,#e2d6c6)]">
           <AnimatePresence mode="wait">
             {tab === "photos" && (
@@ -114,7 +114,7 @@ export default function ProductView({ p, tryOnKind, collectionName, whatsapp, fr
       </div>
 
       {/* info */}
-      <div className="px-4 sm:px-0 lg:pt-6">
+      <div className="px-4 sm:px-0 lg:pt-6 min-w-0">
         <nav className="text-xs text-muted mb-4"><Link href="/">Home</Link> / <Link href={`/collections/${p.collectionSlug}`}>{collectionName}</Link></nav>
         <h1 className="font-display text-4xl sm:text-5xl leading-[1.02]">{p.title}</h1>
         <div className="mt-4 flex items-center gap-3">
