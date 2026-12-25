@@ -195,6 +195,23 @@ const EventSchema = new Schema(
 );
 EventSchema.index({ createdAt: -1 });
 
+// Customer reviews on product pages. Anyone can post one (no account needed); it shows once an admin approves it.
+const ReviewSchema = new Schema(
+  {
+    productId: { type: Schema.Types.ObjectId, ref: "Product", required: true },
+    name: { type: String, required: true },
+    rating: { type: Number, required: true, min: 1, max: 5 },
+    text: { type: String, required: true },
+    approved: { type: Boolean, default: false },
+    // keyed hash of the sender's IP, only for the spam limit; never sent to the browser
+    ipHash: { type: String, default: "", select: false },
+  },
+  { timestamps: true }
+);
+ReviewSchema.index({ productId: 1, approved: 1, _id: -1 });
+ReviewSchema.index({ approved: 1, _id: -1 });
+ReviewSchema.index({ ipHash: 1, createdAt: -1 });
+
 export type ProductDoc = InferSchemaType<typeof ProductSchema> & { _id: mongoose.Types.ObjectId };
 export type OrderDoc = InferSchemaType<typeof OrderSchema> & { _id: mongoose.Types.ObjectId };
 export type SettingsDoc = InferSchemaType<typeof SettingsSchema>;
@@ -230,3 +247,4 @@ export const Discount = m("Discount", DiscountSchema);
 export const Collection = m("Collection", CollectionSchema);
 export const Event = m("Event", EventSchema);
 export const User = m("User", UserSchema);
+export const Review = m("Review", ReviewSchema);

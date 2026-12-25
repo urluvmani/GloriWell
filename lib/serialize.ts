@@ -32,3 +32,6 @@ export type Product = {
   spin?: { frames: string[]; width: number; height: number };
   model3d?: { status: string; url?: string; progress?: number; error?: string };
 };
+
+export type Review = { _id: string; name: string; rating: number; text: string; createdAt: string };
+export type ReviewSummary = { count: number; average: number };

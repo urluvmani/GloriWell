@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { dbConnect } from "@/lib/db";
-import { Order, Event, Product } from "@/lib/models";
+import { Order, Event, Product, Review } from "@/lib/models";
 import { formatPKR, STATUS_LABEL } from "@/lib/catalog";
 import { getSettingsDoc } from "@/lib/settings";
 
@@ -8,7 +8,7 @@ export default async function Dashboard() {
   await dbConnect();
   const since = new Date(); since.setHours(0, 0, 0, 0);
   const week = new Date(Date.now() - 7 * 864e5);
-  const [today, weekOrders, pending, review, adVisitorsToday, visitorsToday, recent, lowStock, s] = await Promise.all([
+  const [today, weekOrders, pending, review, adVisitorsToday, visitorsToday, recent, lowStock, s, newReviews] = await Promise.all([
     Order.find({ createdAt: { $gte: since }, status: { $ne: "cancelled" } }).lean(),
     Order.find({ createdAt: { $gte: week }, status: { $ne: "cancelled" } }).lean(),
     Order.countDocuments({ status: "pending" }),
@@ -18,6 +18,7 @@ export default async function Dashboard() {
     Order.find().sort({ createdAt: -1 }).limit(8).lean(),
     Product.find({ stock: { $lte: 3 } }).limit(6).lean(),
     getSettingsDoc(),
+    Review.countDocuments({ approved: { $ne: true } }),
   ]);
   const sum = (a: any[]) => a.reduce((x, o) => x + (o.total || 0), 0);
   const adOrders = weekOrders.filter((o: any) => o.source?.fromAd);
@@ -32,6 +33,7 @@ export default async function Dashboard() {
     <div className="space-y-8">
       <h1 className="font-display text-4xl">Dashboard</h1>
       {!s.metaPixelId && <Link href="/admin/settings" className="block card p-4 text-sm border-l-4 !border-l-gold">Meta Pixel is not connected yet — add your Pixel ID in <b>Settings</b> to track ad visitors.</Link>}
+      {newReviews > 0 && <Link href="/admin/reviews" className="block card p-4 text-sm border-l-4 !border-l-gold"><b>{newReviews} new review{newReviews === 1 ? "" : "s"}</b> waiting for your approval.</Link>}
       <div className="grid grid-cols-2 xl:grid-cols-5 gap-4">
         {cards.map(([t, v, s2]) => (
           <div key={t} className="card p-5"><p className="text-xs text-muted uppercase tracking-wider">{t}</p><p className="text-2xl font-semibold mt-2">{v}</p><p className="text-xs text-muted mt-1">{s2}</p></div>

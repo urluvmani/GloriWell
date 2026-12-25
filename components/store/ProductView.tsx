@@ -7,16 +7,17 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Box, Camera, Sparkles, Minus, Plus, Truck, RefreshCw, ShieldCheck, ChevronDown } from "lucide-react";
 import { formatPKR, type TryOnKind } from "@/lib/catalog";
-import { wornPhotos, type Product } from "@/lib/serialize";
+import { wornPhotos, type Product, type ReviewSummary } from "@/lib/serialize";
 import { useCart } from "./Cart";
 import { track } from "./Tracking";
 import WornView from "./WornView";
+import Stars from "./Stars";
 
 const SpinViewer = dynamic(() => import("./SpinViewer"), { ssr: false });
 
 type Tab = "photos" | "3d" | "tryon";
 
-export default function ProductView({ p, tryOnKind, collectionName, whatsapp, freeShippingOver }: { p: Product; tryOnKind: TryOnKind; collectionName: string; whatsapp?: string; freeShippingOver: number }) {
+export default function ProductView({ p, tryOnKind, collectionName, whatsapp, freeShippingOver, reviews }: { p: Product; tryOnKind: TryOnKind; collectionName: string; whatsapp?: string; freeShippingOver: number; reviews: ReviewSummary }) {
   const { add } = useCart();
   const router = useRouter();
   const [vi, setVi] = useState(0);
@@ -117,6 +118,11 @@ export default function ProductView({ p, tryOnKind, collectionName, whatsapp, fr
       <div className="px-4 sm:px-0 lg:pt-6 min-w-0">
         <nav className="text-xs text-muted mb-4"><Link href="/">Home</Link> / <Link href={`/collections/${p.collectionSlug}`}>{collectionName}</Link></nav>
         <h1 className="font-display text-4xl sm:text-5xl leading-[1.02]">{p.title}</h1>
+        <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink">
+          {reviews.count > 0
+            ? <><Stars value={reviews.average} size={15} /><span><b>{reviews.average.toFixed(1)}</b> · {reviews.count} review{reviews.count === 1 ? "" : "s"}</span></>
+            : <span className="underline underline-offset-4">Be the first to review</span>}
+        </a>
         <div className="mt-4 flex items-center gap-3">
           <span className="text-2xl font-semibold">{formatPKR(price)}</span>
           {sale && <><span className="text-muted line-through">{formatPKR(p.compareAtPrice!)}</span><span className="text-xs font-bold bg-lilac-soft text-lilac px-2 py-1 rounded-full">Save {Math.round((1 - price / p.compareAtPrice!) * 100)}%</span></>}
