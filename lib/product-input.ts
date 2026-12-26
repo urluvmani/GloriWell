@@ -8,7 +8,7 @@ export function sanitizeProduct(b: any) {
   return {
     title: str(b.title, 140).trim(),
     slug: str(b.slug, 90).trim(),
-    description: str(b.description, 5000),
+    description: str(b.description, 2000),
     collectionSlug: col,
     price: num(b.price),
     compareAtPrice: b.compareAtPrice ? num(b.compareAtPrice) : undefined,

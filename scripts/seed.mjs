@@ -41,7 +41,7 @@ for (const p of products) {
 if (!(await Settings.exists({ key: "main" }))) {
   await Settings.create({
     key: "main", storeName: "GloriWell", whatsapp: "", instagram: "", facebook: "",
-    shippingFee: 250, freeShippingOver: 5000, announcement: "Free delivery all over Pakistan on orders above Rs 5,000",
+    shippingFee: 250, freeShippingOver: 2000, announcement: "Free delivery all over Pakistan on orders above Rs 5,000",
     metaPixelId: "", metaCapiToken: "", metaTestEventCode: "",
     payments: {
       cod: { enabled: true, note: "Pay in cash when your parcel arrives." },

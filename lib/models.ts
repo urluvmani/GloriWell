@@ -113,7 +113,7 @@ const SettingsSchema = new Schema(
     instagram: { type: String, default: "" },
     facebook: { type: String, default: "" },
     shippingFee: { type: Number, default: 250 },
-    freeShippingOver: { type: Number, default: 5000 },
+    freeShippingOver: { type: Number, default: 2000 },
     announcement: { type: String, default: "Free delivery all over Pakistan on orders above Rs 5,000" },
     // hero: frames from a "ring on hand" video, played by scrolling
     heroFrames: { type: [String], default: [] },
